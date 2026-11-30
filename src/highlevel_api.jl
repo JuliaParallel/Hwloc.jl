@@ -491,6 +491,8 @@ function _osindex2cpukind(i)
 end
 
 function _stringify_cpukind_infos(infos::Vector{HwlocInfo})
+    # hwloc may report a CPU kind without any info attributes (e.g. on Windows)
+    isempty(infos) && return "no info"
     x = first(infos)
     str = x.name * "=" * x.value
     if length(infos) > 1

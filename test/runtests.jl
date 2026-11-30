@@ -134,5 +134,8 @@ import CpuId
             @test all(>=(1), num_virtual_cores_cpukinds())
             @test sum(num_virtual_cores_cpukinds()) == num_virtual_cores()
         end
+        # regression test for #93: CPU kinds without info attributes
+        @test Hwloc._stringify_cpukind_infos(Hwloc.HwlocInfo[]) == "no info"
+        @test sprint(io -> Hwloc.print_topology(io; cpukind=true)) isa String
     end
 end
